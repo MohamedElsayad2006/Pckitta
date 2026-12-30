@@ -38,51 +38,12 @@ st.markdown("""
 .stApp {
     direction: rtl;
     text-align: right;
-    overflow-x: hidden;
 }
 
 /* Sidebar */
 [data-testid="stSidebar"] {
     direction: rtl;
     text-align: right;
-    min-width: 240px;
-    max-width: 320px;
-}
-
-/* Mobile sidebar collapse/expand fix only */
-@media (max-width: 768px) {
-    section[data-testid="stSidebar"][aria-expanded="false"],
-    div[data-testid="stSidebar"][aria-expanded="false"],
-    [data-testid="stSidebar"][aria-expanded="false"] {
-        display: none !important;
-        visibility: hidden !important;
-        width: 0 !important;
-        min-width: 0 !important;
-        max-width: 0 !important;
-        transform: translateX(-100%) !important;
-        pointer-events: none !important;
-    }
-
-    section[data-testid="stSidebar"][aria-expanded="true"],
-    [data-testid="stSidebar"][aria-expanded="true"] {
-        display: block !important;
-        visibility: visible !important;
-        position: fixed !important;
-        top: 0 !important;
-        left: 0 !important;
-        height: 100vh !important;
-        width: 78vw !important;
-        max-width: 300px !important;
-        min-width: 0 !important;
-        z-index: 999999 !important;
-        transform: translateX(0) !important;
-        pointer-events: auto !important;
-    }
-
-    .block-container {
-        padding-left: 1rem !important;
-        padding-right: 1rem !important;
-    }
 }
 
 /* Markdown content */
@@ -126,21 +87,18 @@ div[data-testid="stTextArea"] textarea {
 /* Horizontal layout - Arabic ordering */
 div[data-testid="stHorizontalBlock"] {
     direction: rtl;
-    flex-wrap: wrap;
 }
 
 /* Buttons */
 div[data-testid="stButton"] button {
     direction: rtl;
     text-align: center;
-    white-space: normal;
 }
 
 /* Audio input */
 div[data-testid="stAudioInput"] {
     direction: rtl;
     min-width: 0 !important;
-    width: 100%;
 }
 
 /* Audio input container */
@@ -150,9 +108,9 @@ div[data-testid="stAudioInput"] button {
 
 /* Code and preformatted text */
 pre, code {
-    direction: ltr !important;
-    text-align: left !important;
-    unicode-bidi: isolate !important;
+    direction: rtl !important;
+    text-align: right !important;
+    unicode-bidi: plaintext !important;
     white-space: pre-wrap !important;
     overflow-wrap: anywhere !important;
 }
@@ -171,8 +129,8 @@ pre, code {
 
 </style>
 """, unsafe_allow_html=True)
-</style>
-""", unsafe_allow_html=True)
+
+
 # ==========================================
 # 3. CONFIGURATION
 # ==========================================
