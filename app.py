@@ -34,79 +34,74 @@ st.set_page_config(
 st.markdown("""
 <style>
 
-/* Main application */
+/* RTL للنصوص فقط وليس للـ layout الكلي */
 .stApp {
-    direction: rtl;
-    text-align: right;
     overflow-x: hidden;
 }
 
-/* Sidebar */
-[data-testid="stSidebar"] {
-    direction: rtl;
-    text-align: right;
-    min-width: 260px !important;
-    max-width: 320px !important;
-    width: 82vw !important;
-}
-
-[data-testid="stSidebar"] > div:first-child {
-    overflow-x: hidden !important;
-}
-
-[data-testid="stSidebar"] * {
+.main .block-container {
     max-width: 100% !important;
-    box-sizing: border-box !important;
-    overflow-wrap: anywhere !important;
-    word-break: break-word !important;
+    padding-top: 1.5rem;
+    padding-bottom: 3rem;
 }
 
-/* Mobile adjustments */
+/* Sidebar بسيط وصغير */
+[data-testid="stSidebar"] {
+    min-width: 0 !important;
+    width: 240px !important;
+    max-width: 240px !important;
+}
+
+/* على الموبايل: Sidebar يغطي مؤقتًا بدون زحمة أو قص للإجابات */
 @media (max-width: 768px) {
-    [data-testid="stSidebar"] {
-        min-width: 240px !important;
-        max-width: 85vw !important;
-        width: 85vw !important;
+    section[data-testid="stSidebar"] {
+        position: fixed !important;
+        top: 0 !important;
+        left: 0 !important;
+        height: 100vh !important;
+        width: 220px !important;
+        max-width: 70vw !important;
+        min-width: 0 !important;
+        z-index: 999999 !important;
+        transform: translateX(0);
+        transition: transform 0.2s ease;
+        box-shadow: 4px 0 20px rgba(0, 0, 0, 0.5);
     }
 
-    [data-testid="stSidebar"][aria-expanded="false"] {
-        min-width: 0 !important;
+    section[data-testid="stSidebar"][aria-expanded="false"] {
+        transform: translateX(-100%) !important;
         width: 0 !important;
+        min-width: 0 !important;
         overflow: hidden !important;
     }
 
-    .block-container {
-        padding-left: 1rem !important;
-        padding-right: 1rem !important;
+    .main .block-container {
+        width: 100% !important;
+        padding-left: 0.9rem !important;
+        padding-right: 0.9rem !important;
     }
 }
 
-/* Markdown content */
-[data-testid="stMarkdownContainer"] {
-    direction: rtl;
-    text-align: right;
+/* Markdown & RTL */
+[data-testid="stMarkdownContainer"],
+[data-testid="stMarkdownContainer"] p,
+[data-testid="stMarkdownContainer"] li,
+[data-testid="stCaptionContainer"],
+[data-testid="stExpander"] {
+    direction: rtl !important;
+    text-align: right !important;
     unicode-bidi: plaintext;
-    line-height: 1.6;
     overflow-wrap: anywhere;
     word-break: break-word;
 }
 
-[data-testid="stMarkdownContainer"] p {
-    margin: 0 0 0.4rem 0;
-}
-
 [data-testid="stMarkdownContainer"] ol,
 [data-testid="stMarkdownContainer"] ul {
-    margin: 0.3rem 0 0.6rem 0;
-    padding-right: 1.4rem;
+    padding-right: 1.2rem;
     padding-left: 0;
 }
 
-[data-testid="stMarkdownContainer"] li {
-    margin: 0.2rem 0;
-}
-
-/* Text inputs */
+/* Inputs */
 div[data-testid="stTextInput"] input,
 div[data-testid="stTextArea"] textarea {
     direction: rtl !important;
@@ -114,38 +109,26 @@ div[data-testid="stTextArea"] textarea {
     unicode-bidi: plaintext !important;
 }
 
-/* Text area */
-div[data-testid="stTextArea"] textarea {
-    line-height: 1.7 !important;
-}
-
-/* Horizontal layout - Arabic ordering */
+/* Horizontal blocks */
 div[data-testid="stHorizontalBlock"] {
-    direction: rtl;
     flex-wrap: wrap !important;
+    gap: 0.5rem;
 }
 
 /* Buttons */
 div[data-testid="stButton"] button {
-    direction: rtl;
-    text-align: center;
+    width: 100%;
     white-space: normal !important;
 }
 
 /* Audio input */
-div[data-testid="stAudioInput"] {
-    direction: rtl;
-    min-width: 0 !important;
+div[data-testid="stAudioInput"],
+div[data-testid="stAudioInput"] > div {
     width: 100% !important;
+    min-width: 0 !important;
 }
 
-div[data-testid="stAudioInput"] > div,
-div[data-testid="stAudioInput"] button {
-    direction: rtl;
-    max-width: 100% !important;
-}
-
-/* Code and preformatted text */
+/* Code */
 pre, code {
     direction: ltr !important;
     text-align: left !important;
@@ -154,21 +137,8 @@ pre, code {
     overflow-wrap: anywhere !important;
 }
 
-/* Expanders */
-[data-testid="stExpander"] {
-    direction: rtl;
-    text-align: right;
-}
-
-/* Captions */
-[data-testid="stCaptionContainer"] {
-    direction: rtl;
-    text-align: right;
-}
-
 </style>
 """, unsafe_allow_html=True)
-
 # ==========================================
 # 3. CONFIGURATION
 # ==========================================
