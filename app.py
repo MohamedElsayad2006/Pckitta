@@ -23,7 +23,8 @@ load_dotenv()
 st.set_page_config(
     page_title="مساعد دليل باكيتة",
     page_icon="📘",
-    layout="centered"
+    layout="centered",
+    initial_sidebar_state="collapsed"
 )
 
 
@@ -108,9 +109,9 @@ div[data-testid="stAudioInput"] button {
 
 /* Code and preformatted text */
 pre, code {
-    direction: rtl !important;
-    text-align: right !important;
-    unicode-bidi: plaintext !important;
+    direction: ltr !important;
+    text-align: left !important;
+    unicode-bidi: isolate !important;
     white-space: pre-wrap !important;
     overflow-wrap: anywhere !important;
 }
@@ -125,6 +126,77 @@ pre, code {
 [data-testid="stCaptionContainer"] {
     direction: rtl;
     text-align: right;
+}
+
+@media (max-width: 768px) {
+    [data-testid="stSidebar"] {
+        width: 85vw !important;
+        max-width: 22rem !important;
+        min-width: 0 !important;
+        overflow-x: hidden;
+        overflow-y: auto;
+        z-index: 1001;
+    }
+
+    [data-testid="stSidebar"][aria-expanded="false"] {
+        width: 0 !important;
+        max-width: 0 !important;
+        transform: translateX(-100%);
+        visibility: hidden;
+        pointer-events: none;
+    }
+
+    [data-testid="stSidebar"][aria-expanded="true"] {
+        transform: translateX(0);
+        visibility: visible;
+        pointer-events: auto;
+    }
+
+    [data-testid="stSidebar"] > div,
+    [data-testid="stSidebar"] [data-testid="stVerticalBlock"] {
+        width: 100%;
+        min-width: 0;
+        max-width: 100%;
+        overflow-wrap: anywhere;
+        word-break: break-word;
+    }
+
+    [data-testid="stMain"],
+    [data-testid="stMainBlockContainer"] {
+        min-width: 0;
+        max-width: 100%;
+    }
+
+    div[data-testid="stHorizontalBlock"] {
+        flex-wrap: wrap;
+        align-items: stretch;
+    }
+
+    div[data-testid="stHorizontalBlock"] > div {
+        min-width: 0;
+        flex: 1 1 100%;
+    }
+
+    div[data-testid="stButton"],
+    div[data-testid="stAudioInput"] {
+        width: 100%;
+        min-width: 0;
+        max-width: 100%;
+    }
+
+    div[data-testid="stAudioInput"] > div,
+    div[data-testid="stAudioInput"] button {
+        min-width: 0;
+        max-width: 100%;
+    }
+
+    div[data-testid="stButton"] button {
+        width: 100%;
+        min-height: 2.5rem;
+        height: auto;
+        white-space: normal;
+        overflow-wrap: anywhere;
+    }
 }
 
 </style>
