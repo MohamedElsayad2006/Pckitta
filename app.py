@@ -38,12 +38,47 @@ st.markdown("""
 .stApp {
     direction: rtl;
     text-align: right;
+    overflow-x: hidden;
 }
 
 /* Sidebar */
 [data-testid="stSidebar"] {
     direction: rtl;
     text-align: right;
+    min-width: 260px !important;
+    max-width: 320px !important;
+    width: 82vw !important;
+}
+
+[data-testid="stSidebar"] > div:first-child {
+    overflow-x: hidden !important;
+}
+
+[data-testid="stSidebar"] * {
+    max-width: 100% !important;
+    box-sizing: border-box !important;
+    overflow-wrap: anywhere !important;
+    word-break: break-word !important;
+}
+
+/* Mobile adjustments */
+@media (max-width: 768px) {
+    [data-testid="stSidebar"] {
+        min-width: 240px !important;
+        max-width: 85vw !important;
+        width: 85vw !important;
+    }
+
+    [data-testid="stSidebar"][aria-expanded="false"] {
+        min-width: 0 !important;
+        width: 0 !important;
+        overflow: hidden !important;
+    }
+
+    .block-container {
+        padding-left: 1rem !important;
+        padding-right: 1rem !important;
+    }
 }
 
 /* Markdown content */
@@ -87,30 +122,34 @@ div[data-testid="stTextArea"] textarea {
 /* Horizontal layout - Arabic ordering */
 div[data-testid="stHorizontalBlock"] {
     direction: rtl;
+    flex-wrap: wrap !important;
 }
 
 /* Buttons */
 div[data-testid="stButton"] button {
     direction: rtl;
     text-align: center;
+    white-space: normal !important;
 }
 
 /* Audio input */
 div[data-testid="stAudioInput"] {
     direction: rtl;
     min-width: 0 !important;
+    width: 100% !important;
 }
 
-/* Audio input container */
+div[data-testid="stAudioInput"] > div,
 div[data-testid="stAudioInput"] button {
     direction: rtl;
+    max-width: 100% !important;
 }
 
 /* Code and preformatted text */
 pre, code {
-    direction: rtl !important;
-    text-align: right !important;
-    unicode-bidi: plaintext !important;
+    direction: ltr !important;
+    text-align: left !important;
+    unicode-bidi: isolate !important;
     white-space: pre-wrap !important;
     overflow-wrap: anywhere !important;
 }
@@ -129,7 +168,6 @@ pre, code {
 
 </style>
 """, unsafe_allow_html=True)
-
 
 # ==========================================
 # 3. CONFIGURATION
