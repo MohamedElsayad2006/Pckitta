@@ -34,74 +34,83 @@ st.set_page_config(
 st.markdown("""
 <style>
 
-/* RTL للنصوص فقط وليس للـ layout الكلي */
+/* Main application */
 .stApp {
+    direction: rtl;
+    text-align: right;
     overflow-x: hidden;
 }
 
-.main .block-container {
-    max-width: 100% !important;
-    padding-top: 1.5rem;
-    padding-bottom: 3rem;
-}
-
-/* Sidebar بسيط وصغير */
+/* Sidebar */
 [data-testid="stSidebar"] {
-    min-width: 0 !important;
-    width: 240px !important;
-    max-width: 240px !important;
+    direction: rtl;
+    text-align: right;
+    min-width: 240px;
+    max-width: 320px;
 }
 
-/* على الموبايل: Sidebar يغطي مؤقتًا بدون زحمة أو قص للإجابات */
+/* Mobile sidebar collapse/expand fix only */
 @media (max-width: 768px) {
-    section[data-testid="stSidebar"] {
+    section[data-testid="stSidebar"][aria-expanded="false"],
+    div[data-testid="stSidebar"][aria-expanded="false"],
+    [data-testid="stSidebar"][aria-expanded="false"] {
+        display: none !important;
+        visibility: hidden !important;
+        width: 0 !important;
+        min-width: 0 !important;
+        max-width: 0 !important;
+        transform: translateX(-100%) !important;
+        pointer-events: none !important;
+    }
+
+    section[data-testid="stSidebar"][aria-expanded="true"],
+    [data-testid="stSidebar"][aria-expanded="true"] {
+        display: block !important;
+        visibility: visible !important;
         position: fixed !important;
         top: 0 !important;
         left: 0 !important;
         height: 100vh !important;
-        width: 220px !important;
-        max-width: 70vw !important;
+        width: 78vw !important;
+        max-width: 300px !important;
         min-width: 0 !important;
         z-index: 999999 !important;
-        transform: translateX(0);
-        transition: transform 0.2s ease;
-        box-shadow: 4px 0 20px rgba(0, 0, 0, 0.5);
+        transform: translateX(0) !important;
+        pointer-events: auto !important;
     }
 
-    section[data-testid="stSidebar"][aria-expanded="false"] {
-        transform: translateX(-100%) !important;
-        width: 0 !important;
-        min-width: 0 !important;
-        overflow: hidden !important;
-    }
-
-    .main .block-container {
-        width: 100% !important;
-        padding-left: 0.9rem !important;
-        padding-right: 0.9rem !important;
+    .block-container {
+        padding-left: 1rem !important;
+        padding-right: 1rem !important;
     }
 }
 
-/* Markdown & RTL */
-[data-testid="stMarkdownContainer"],
-[data-testid="stMarkdownContainer"] p,
-[data-testid="stMarkdownContainer"] li,
-[data-testid="stCaptionContainer"],
-[data-testid="stExpander"] {
-    direction: rtl !important;
-    text-align: right !important;
+/* Markdown content */
+[data-testid="stMarkdownContainer"] {
+    direction: rtl;
+    text-align: right;
     unicode-bidi: plaintext;
+    line-height: 1.6;
     overflow-wrap: anywhere;
     word-break: break-word;
 }
 
+[data-testid="stMarkdownContainer"] p {
+    margin: 0 0 0.4rem 0;
+}
+
 [data-testid="stMarkdownContainer"] ol,
 [data-testid="stMarkdownContainer"] ul {
-    padding-right: 1.2rem;
+    margin: 0.3rem 0 0.6rem 0;
+    padding-right: 1.4rem;
     padding-left: 0;
 }
 
-/* Inputs */
+[data-testid="stMarkdownContainer"] li {
+    margin: 0.2rem 0;
+}
+
+/* Text inputs */
 div[data-testid="stTextInput"] input,
 div[data-testid="stTextArea"] textarea {
     direction: rtl !important;
@@ -109,26 +118,37 @@ div[data-testid="stTextArea"] textarea {
     unicode-bidi: plaintext !important;
 }
 
-/* Horizontal blocks */
+/* Text area */
+div[data-testid="stTextArea"] textarea {
+    line-height: 1.7 !important;
+}
+
+/* Horizontal layout - Arabic ordering */
 div[data-testid="stHorizontalBlock"] {
-    flex-wrap: wrap !important;
-    gap: 0.5rem;
+    direction: rtl;
+    flex-wrap: wrap;
 }
 
 /* Buttons */
 div[data-testid="stButton"] button {
-    width: 100%;
-    white-space: normal !important;
+    direction: rtl;
+    text-align: center;
+    white-space: normal;
 }
 
 /* Audio input */
-div[data-testid="stAudioInput"],
-div[data-testid="stAudioInput"] > div {
-    width: 100% !important;
+div[data-testid="stAudioInput"] {
+    direction: rtl;
     min-width: 0 !important;
+    width: 100%;
 }
 
-/* Code */
+/* Audio input container */
+div[data-testid="stAudioInput"] button {
+    direction: rtl;
+}
+
+/* Code and preformatted text */
 pre, code {
     direction: ltr !important;
     text-align: left !important;
@@ -137,6 +157,20 @@ pre, code {
     overflow-wrap: anywhere !important;
 }
 
+/* Expanders */
+[data-testid="stExpander"] {
+    direction: rtl;
+    text-align: right;
+}
+
+/* Captions */
+[data-testid="stCaptionContainer"] {
+    direction: rtl;
+    text-align: right;
+}
+
+</style>
+""", unsafe_allow_html=True)
 </style>
 """, unsafe_allow_html=True)
 # ==========================================
